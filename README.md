@@ -1,15 +1,9 @@
 # Aditya University Student Directory
 
-A student profile browsing platform for Aditya University,
-built using public student photo URLs from the college portal.
+**Type:** Web project · student directory
 
-## Features
-- Browse by Program, Campus, Department, Batch
-- Regular & Lateral Entry toggle for B.Tech
-- Mobile responsive, dark mode
+A React and TypeScript site for browsing a university directory with filters for program, campus, department and batch.
 
-## Tech Stack
-React · TypeScript · Vite · Tailwind CSS · Radix UI
+## Where to start
 
-## Built by
-Suchandra Etti — CSE Final Year, Aditya University
+Start with [src](src/) and [package.json](package.json). Directory information should be handled with care; this README does not reproduce student records or image links.
