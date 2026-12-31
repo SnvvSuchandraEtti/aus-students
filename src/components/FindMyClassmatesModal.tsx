@@ -72,7 +72,7 @@ export const FindMyClassmatesModal = ({ isOpen, onClose, onApply }: FindMyClassm
                 >
                   <option value="">Select Program</option>
                   {COLLEGE_TYPES.map(type => (
-                    <option key={type.id} value={type.id}>{type.icon} {type.name}</option>
+                    <option key={type.id} value={type.id}>{type.name}</option>
                   ))}
                 </select>
               </div>

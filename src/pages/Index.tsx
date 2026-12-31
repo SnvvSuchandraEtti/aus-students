@@ -107,9 +107,8 @@ const Index = () => {
         student.campus.type === filters.selectedCollegeType;
 
       const upper = student.rollNumber.toUpperCase();
-      const isLE = /\d{2}(A9|P3|MH)5A/.test(upper);
       const matchesLE = filters.selectedCollegeType !== 'engineering' ||
-        (filters.isLateralEntry ? isLE : !isLE);
+        (filters.isLateralEntry ? upper.includes('-5A-') : !upper.includes('-5A-'));
 
       return matchesSearch && matchesCampus && matchesDepartment && matchesYear && matchesCollegeType && matchesLE;
     });
@@ -186,15 +185,20 @@ const Index = () => {
                 <span className="absolute -bottom-1 left-0 w-full h-[2px] sm:h-[3px] bg-gradient-to-r from-cyan-500 to-purple-500 rounded-full shadow-[0_0_10px_rgba(34,211,238,0.8)] dark:shadow-[0_0_15px_rgba(34,211,238,0.8)]" />
               </span>
             </h1>
-            <p className="text-base sm:text-lg text-muted-foreground opacity-60 max-w-md mx-auto mb-6 mt-4">
-              Browse and discover student profiles across all campuses
+            <p className="text-base sm:text-lg text-muted-foreground max-w-xl mx-auto mb-4 mt-4">
+              Searchable multi-campus directory demo with fictional student records and offline SVG avatars.
             </p>
+            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-4 py-1.5 text-xs font-medium text-emerald-700 dark:text-emerald-300 mb-6">
+              Privacy Update: Live institutional photo URLs have been removed and replaced with offline demo profiles.
+            </div>
+            <div>
             <button
               onClick={() => setIsFindMyClassmatesModalOpen(true)}
               className="inline-flex items-center justify-center rounded-full text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-6 py-2 shadow-md hover:shadow-lg transform hover:-translate-y-0.5 duration-200"
             >
-              Find My Classmates 🎯
+              Find Demo Cohort
             </button>
+            </div>
           </motion.div>
         </div>
       </header>
