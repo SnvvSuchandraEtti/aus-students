@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/hero-banner.svg" alt="Multi-Campus Student Directory — Demo Privacy Edition" width="100%" />
+</p>
+
 # Multi-Campus Student Directory (Demo Privacy Edition)
 
 **Type:** Web App · React 19 / Vite / TypeScript / Tailwind CSS / shadcn/ui
