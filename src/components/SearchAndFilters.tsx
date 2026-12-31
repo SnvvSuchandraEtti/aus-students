@@ -107,16 +107,16 @@ export const SearchAndFilters = ({ filters, onFiltersChange }: SearchAndFiltersP
     const chips: { key: keyof SearchFilters; label: string; clearValue: string | boolean; colorClass: string }[] = [];
     if (filters.selectedCollegeType) {
       const ct = COLLEGE_TYPES.find(t => t.id === filters.selectedCollegeType);
-      if (ct) chips.push({ key: 'selectedCollegeType', label: `${ct.icon} ${ct.name}`, clearValue: '', colorClass: 'text-cyan-500 bg-cyan-500/10 hover:bg-cyan-500/20' });
+      if (ct) chips.push({ key: 'selectedCollegeType', label: ct.name, clearValue: '', colorClass: 'text-cyan-500 bg-cyan-500/10 hover:bg-cyan-500/20' });
     }
-    if (filters.isLateralEntry) chips.push({ key: 'isLateralEntry', label: '🔄 Lateral Entry', clearValue: false, colorClass: 'text-orange-500 bg-orange-500/10 hover:bg-orange-500/20' });
+    if (filters.isLateralEntry) chips.push({ key: 'isLateralEntry', label: 'Lateral Entry', clearValue: false, colorClass: 'text-orange-500 bg-orange-500/10 hover:bg-orange-500/20' });
     if (filters.selectedCampus) {
       const c = CAMPUSES.find(c => c.id === filters.selectedCampus);
       if (c) chips.push({ key: 'selectedCampus', label: c.name, clearValue: '', colorClass: 'text-purple-500 bg-purple-500/10 hover:bg-purple-500/20' });
     }
     if (filters.selectedDepartment) {
       const d = DEPARTMENTS.find(d => d.id === filters.selectedDepartment);
-      if (d) chips.push({ key: 'selectedDepartment', label: `${d.icon} ${d.name}`, clearValue: '', colorClass: 'text-green-500 bg-green-500/10 hover:bg-green-500/20' });
+      if (d) chips.push({ key: 'selectedDepartment', label: d.name, clearValue: '', colorClass: 'text-green-500 bg-green-500/10 hover:bg-green-500/20' });
     }
     if (filters.selectedYear) {
       const y = yearOptions.find(o => o.value === filters.selectedYear);
@@ -194,7 +194,7 @@ export const SearchAndFilters = ({ filters, onFiltersChange }: SearchAndFiltersP
             value={filters.selectedCollegeType}
             onChange={(v) => updateFilter('selectedCollegeType', v)}
             placeholder="All Programs"
-            options={COLLEGE_TYPES.map(t => ({ value: t.id, label: `${t.icon} ${t.name}` }))}
+            options={COLLEGE_TYPES.map(t => ({ value: t.id, label: t.name }))}
           />
 
           {showCampusDept && (
@@ -213,7 +213,7 @@ export const SearchAndFilters = ({ filters, onFiltersChange }: SearchAndFiltersP
                 value={filters.selectedDepartment}
                 onChange={(v) => updateFilter('selectedDepartment', v)}
                 placeholder="All Departments"
-                options={filteredDepartments.map(d => ({ value: d.id, label: `${d.icon} ${d.name}` }))}
+                options={filteredDepartments.map(d => ({ value: d.id, label: d.name }))}
               />
             </>
           )}

@@ -54,7 +54,6 @@ export const StudentModal = ({ student, isOpen, onClose, filteredStudents = [], 
   };
 
   const profileUrl = `${window.location.origin}/?search=${encodeURIComponent(student.rollNumber)}`;
-  const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=${encodeURIComponent(profileUrl)}&bgcolor=ffffff&color=000000`;
 
   return (
     <AnimatePresence>
@@ -147,7 +146,7 @@ export const StudentModal = ({ student, isOpen, onClose, filteredStudents = [], 
                       )}
                     </button>
                   </div>
-                  <p className="text-xs text-muted-foreground">Student Profile</p>
+                  <p className="text-xs text-muted-foreground">{student.displayName} · Fictional Demo Record</p>
                 </div>
 
                 <div className="space-y-2">
@@ -157,27 +156,22 @@ export const StudentModal = ({ student, isOpen, onClose, filteredStudents = [], 
                   <DetailRow icon={<Calendar className="w-4 h-4 text-primary" />} label="Batch" value={getBatchLabel(student)} />
                 </div>
 
-                {/* QR & Share */}
-                <div className="flex items-center gap-3 pt-3 border-t border-border/40">
-                  <img
-                    src={qrUrl}
-                    alt="QR Code"
-                    className="w-14 h-14 rounded-lg border border-border/30"
-                    loading="lazy"
-                  />
-                  <div className="space-y-1.5">
-                    <p className="text-[10px] text-muted-foreground">Scan or share profile link</p>
-                    <button
-                      onClick={async () => {
-                        await navigator.clipboard.writeText(profileUrl);
-                        toast({ title: 'Link copied!', description: 'Profile URL copied to clipboard' });
-                      }}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-medium bg-primary/10 text-primary hover:bg-primary/15 transition-colors"
-                    >
-                      <ExternalLink className="w-3 h-3" />
-                      Copy Link
-                    </button>
+                {/* Share link (external QR API removed for privacy) */}
+                <div className="flex items-center justify-between gap-3 pt-3 border-t border-border/40">
+                  <div className="space-y-0.5">
+                    <p className="text-xs font-medium text-foreground">Offline Demo Profile</p>
+                    <p className="text-[10px] text-muted-foreground">No external photo or QR network calls</p>
                   </div>
+                  <button
+                    onClick={async () => {
+                      await navigator.clipboard.writeText(profileUrl);
+                      toast({ title: 'Link copied!', description: 'Demo profile URL copied to clipboard' });
+                    }}
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-medium bg-primary/10 text-primary hover:bg-primary/15 transition-colors"
+                  >
+                    <ExternalLink className="w-3 h-3" />
+                    Copy Link
+                  </button>
                 </div>
 
                 {currentIndex !== -1 && (

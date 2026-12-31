@@ -78,21 +78,21 @@ export const StudentCard = ({ student, onClick, index }: StudentCardProps) => {
           <div className="absolute bottom-0 left-0 right-0 h-1/2 bg-gradient-to-t from-black/80 to-transparent pointer-events-none" />
 
           {/* Top-left pill for department/campus */}
-          <div className="absolute top-1.5 left-1.5 px-2 py-0.5 rounded-full bg-background/60 backdrop-blur-md border border-white/10 text-[9px] font-medium text-foreground flex items-center gap-1 shadow-sm">
-            <span>{student.department.icon}</span>
+          <div className="absolute top-1.5 left-1.5 px-2 py-0.5 rounded-full bg-background/80 backdrop-blur-md border border-white/10 text-[9px] font-medium text-foreground flex items-center gap-1 shadow-sm">
             {student.department.name} · {student.campus.name}
           </div>
 
           {/* Year badge */}
-          <div className="absolute top-1.5 right-1.5 px-2 py-0.5 rounded-full bg-primary/20 backdrop-blur-md border border-primary/30 text-[9px] font-bold text-primary dark:shadow-[0_0_10px_rgba(34,211,238,0.5)]">
+          <div className="absolute top-1.5 right-1.5 px-2 py-0.5 rounded-full bg-primary/20 backdrop-blur-md border border-primary/30 text-[9px] font-bold text-primary">
             {student.year}
           </div>
 
-          {/* Roll number at the bottom */}
+          {/* Roll number & fictional demo name at the bottom */}
           <div className="absolute bottom-1.5 left-2 right-2 text-white z-10">
             <h3 className="font-bold text-[11px] sm:text-xs font-mono tracking-wider drop-shadow-md truncate">
               {student.rollNumber}
             </h3>
+            <p className="text-[9px] text-white/80 truncate">{student.displayName} (Demo)</p>
           </div>
         </div>
       </div>
